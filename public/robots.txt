@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nfc-9mas.onrender.com/sitemap.xml

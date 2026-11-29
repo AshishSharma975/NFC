@@ -110,6 +110,36 @@ app.get("/google6a150b943fa526a5.html", (req, res) => {
   res.type("text/html").send("google-site-verification: google6a150b943fa526a5.html");
 });
 
+// Sitemap.xml & Robots.txt for Google Search Indexing
+app.get("/sitemap.xml", (req, res) => {
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://nfc-9mas.onrender.com/</loc>
+    <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://nfc-9mas.onrender.com/admin</loc>
+    <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nfc-9mas.onrender.com/c/TF-01</loc>
+    <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>`;
+  res.type("application/xml").send(sitemapXml);
+});
+
+app.get("/robots.txt", (req, res) => {
+  res.type("text/plain").send("User-agent: *\nAllow: /\nSitemap: https://nfc-9mas.onrender.com/sitemap.xml\n");
+});
+
 // App Routes
 app.use(healthRoutes);
 app.use(cardRoutes);
