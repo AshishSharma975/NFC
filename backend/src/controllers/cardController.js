@@ -817,11 +817,6 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
           <span id="qrAmtText" style="font-size: 13px; font-weight: 800; color: #0284c7; margin-top: 10px;">Instant Direct Transfer</span>
         </div>
 
-        <!-- Direct QR Payment Confirmation Button -->
-        <button type="button" class="pay-submit-btn" id="confirmQrPaidBtn" style="background: linear-gradient(135deg, #059669, #10b981); color: #ffffff; padding: 13px; font-size: 14px; font-weight: 700; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);">
-          <span>✓ Maine Payment Kar Diya (Payment Done)</span>
-        </button>
-
         <!-- Sleek Unified App Launcher Strip -->
         <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
@@ -903,16 +898,7 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
     const successAmt = document.getElementById("successAmt");
     const successTxnId = document.getElementById("successTxnId");
     const doneSuccessBtn = document.getElementById("doneSuccessBtn");
-    const confirmQrPaidBtn = document.getElementById("confirmQrPaidBtn");
     let autoCloseTimer = null;
-
-    if (confirmQrPaidBtn) {
-      confirmQrPaidBtn.addEventListener("click", () => {
-        const amt = parseFloat(amtInput.value) || 1;
-        const fakeTxn = "UPI_" + Math.random().toString(36).substring(2, 10).toUpperCase();
-        showSuccessScreen(amt, fakeTxn);
-      });
-    }
 
     if (doneSuccessBtn) {
       doneSuccessBtn.addEventListener("click", () => {
