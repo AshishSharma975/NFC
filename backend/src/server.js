@@ -105,6 +105,11 @@ app.use("/api", (req, res, next) => {
   next();
 });
 
+// Google Search Console Ownership Verification Route
+app.get("/google6a150b943fa526a5.html", (req, res) => {
+  res.type("text/html").send("google-site-verification: google6a150b943fa526a5.html");
+});
+
 // App Routes
 app.use(healthRoutes);
 app.use(cardRoutes);
