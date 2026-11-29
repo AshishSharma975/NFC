@@ -237,7 +237,7 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
 
   const linksHtml = [];
 
-  // 1. Google Review & Maps (Hero Premium Card)
+  // 1. Google Review & Maps (Hero Clean Card)
   linksHtml.push(`
     <a href="${destinationUrl}" target="_blank" rel="noopener noreferrer" class="link-card hero-review-card">
       <div class="card-left-group">
@@ -251,15 +251,15 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
         </div>
         <div class="card-info">
           <div class="card-top-pill">
-            <span class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            <span class="rating-text">RECOMMENDED</span>
+            <span class="rating-stars">★★★★★</span>
+            <span class="rating-text">Google Review</span>
           </div>
-          <strong class="card-main-title">Write a Google Review</strong>
-          <span class="card-secondary-desc">Rate location &amp; experience</span>
+          <strong class="card-main-title">Rate on Google Maps</strong>
+          <span class="card-secondary-desc">Share feedback & location review</span>
         </div>
       </div>
       <div class="chevron-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </div>
     </a>
   `);
@@ -283,13 +283,13 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
           </svg>
         </div>
         <div class="card-info">
-          <span class="tag-label text-cyan">INSTANT 0% UPI</span>
-          <strong class="card-main-title">Pay Shop &bull; PhonePe / GPay / Paytm</strong>
-          <span class="card-secondary-desc">Direct bank transfer &bull; Any amount</span>
+          <span class="tag-label text-cyan">DIRECT PAYMENT</span>
+          <strong class="card-main-title">Pay Store &bull; UPI Apps</strong>
+          <span class="card-secondary-desc">Instant 0% fee transfer &bull; Any amount</span>
         </div>
       </div>
       <div class="chevron-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </div>
     </div>
   `);
@@ -396,18 +396,18 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       background: #090b10;
-      color: #f8fafc;
+      color: #f1f5f9;
       font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Inter", Roboto, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 40px 18px 56px;
+      padding: 48px 16px 64px;
       -webkit-font-smoothing: antialiased;
     }
     .profile-container {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -417,55 +417,54 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
       margin-bottom: 16px;
     }
     .avatar {
-      width: 80px;
-      height: 80px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      background: #151921;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
-      font-weight: 800;
-      color: #38bdf8;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+      font-size: 28px;
+      font-weight: 700;
+      color: #f8fafc;
     }
     .nfc-badge {
       position: absolute;
-      bottom: -4px;
-      right: -4px;
-      background: #0284c7;
+      bottom: -2px;
+      right: -2px;
+      background: #10b981;
       color: #ffffff;
-      width: 26px;
-      height: 26px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
-      border: 3px solid #090b10;
+      font-size: 11px;
+      border: 2px solid #090b10;
     }
     .shop-title {
-      font-size: 24px;
-      font-weight: 800;
+      font-size: 22px;
+      font-weight: 700;
       text-align: center;
       color: #ffffff;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
       margin-bottom: 6px;
     }
     .shop-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 4px 12px;
       border-radius: 100px;
       font-size: 12px;
       color: #94a3b8;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
-    .shop-pill strong { color: #f59e0b; }
+    .shop-pill strong { color: #f59e0b; font-weight: 600; }
     .links-list {
       width: 100%;
       display: flex;
@@ -473,42 +472,43 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
       gap: 12px;
     }
     
-    /* Sleek Apple / Cred Style Link Cards */
+    /* Clean Craft Link Cards */
     .link-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 18px;
-      border-radius: 18px;
+      padding: 16px;
+      border-radius: 16px;
       text-decoration: none;
       color: inherit;
-      background: rgba(18, 22, 31, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      background: #12151c;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.15s ease, transform 0.1s ease;
       cursor: pointer;
     }
     .link-card:active {
-      transform: scale(0.98);
-      background: rgba(26, 32, 45, 0.85);
+      transform: scale(0.99);
+      background: #181d26;
     }
     
-    /* Hero Google Review Card: Subtle Royal Blue / Gold Accent */
+    /* Hero Google Review Card: Quiet dark with subtle amber accent */
     .hero-review-card {
-      background: linear-gradient(135deg, rgba(30, 58, 138, 0.25), rgba(15, 23, 42, 0.75));
-      border: 1.5px solid rgba(96, 165, 250, 0.35);
-      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+      background: #141824;
+      border: 1px solid rgba(245, 158, 11, 0.25);
     }
     .hero-review-card:active {
-      border-color: rgba(96, 165, 250, 0.6);
+      background: #191f2e;
+      border-color: rgba(245, 158, 11, 0.45);
     }
     
-    /* Pay Action Card: Subtle Emerald Glow */
+    /* Pay Action Card: Quiet dark with subtle emerald accent */
     .pay-action-card {
-      background: linear-gradient(135deg, rgba(6, 78, 59, 0.25), rgba(15, 23, 42, 0.75));
-      border: 1.5px solid rgba(16, 185, 129, 0.35);
-      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.12);
+      background: #111a18;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    .pay-action-card:active {
+      background: #162421;
+      border-color: rgba(16, 185, 129, 0.45);
     }
 
     .card-left-group {
@@ -517,15 +517,15 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
       gap: 14px;
     }
     .brand-square {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background: #151b26;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #181c26;
+      border: 1px solid rgba(255, 255, 255, 0.05);
     }
     .card-info {
       display: flex;
@@ -544,30 +544,29 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
     }
     .rating-text {
       font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #60a5fa;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
     }
     .tag-label {
       font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       margin-bottom: 2px;
     }
-    .text-cyan { color: #38bdf8; }
+    .text-cyan { color: #10b981; }
     .card-main-title {
       font-size: 15px;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: -0.01em;
+      font-weight: 600;
+      color: #f8fafc;
     }
     .card-secondary-desc {
       font-size: 12px;
-      color: #94a3b8;
+      color: #64748b;
       margin-top: 2px;
     }
     .chevron-icon {
-      color: #64748b;
+      color: #475569;
       padding-left: 8px;
     }
 
@@ -584,8 +583,8 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
       letter-spacing: 0.08em;
       color: #64748b;
       font-family: monospace;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 4px 10px;
       border-radius: 6px;
     }
     .meta-powered {
@@ -780,20 +779,20 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
       <div id="paymentFormView">
         <div class="sheet-header">
           <div class="sheet-title">
-            <span>&#128179; Pay ${shopName}</span>
+            <span>Pay ${shopName}</span>
           </div>
           <button class="sheet-close" id="closePayModalBtn" aria-label="Close">&times;</button>
         </div>
 
-        <div style="background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.18); border-radius: 14px; padding: 12px 14px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="background: #131720; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 12px; padding: 12px 14px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between;">
           <div style="display: flex; align-items: center; gap: 10px;">
-            <div style="width: 28px; height: 28px; border-radius: 8px; background: rgba(56, 189, 248, 0.15); display: flex; align-items: center; justify-content: center; font-size: 13px;">⚡</div>
+            <div style="width: 28px; height: 28px; border-radius: 6px; background: rgba(16, 185, 129, 0.1); color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 13px;">✓</div>
             <div>
-              <span style="font-size: 11px; font-weight: 700; color: #94a3b8; display: block; text-transform: uppercase; letter-spacing: 0.5px;">Payee VPA</span>
-              <strong style="font-size: 13px; color: #ffffff; font-family: monospace;">${upiId || "Configured Store UPI"}</strong>
+              <span style="font-size: 11px; font-weight: 600; color: #64748b; display: block; letter-spacing: 0.5px;">STORE VPA</span>
+              <strong style="font-size: 13px; color: #f1f5f9; font-family: monospace;">${upiId || "Configured Store UPI"}</strong>
             </div>
           </div>
-          <span style="font-size: 10px; font-weight: 800; background: rgba(16, 185, 129, 0.15); color: #34d399; padding: 3px 8px; border-radius: 6px;">0% FEE</span>
+          <span style="font-size: 11px; font-weight: 600; color: #10b981;">0% Fee</span>
         </div>
 
         <label class="amt-label" for="customAmountInput">Amount to Pay</label>
