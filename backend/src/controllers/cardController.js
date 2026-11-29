@@ -10,11 +10,11 @@ import crypto from "crypto";
 
 import os from "os";
 
-// Initialize Razorpay client with safe fallback
+// Initialize Razorpay client with live credentials & environment fallback
 let razorpayInstance = null;
 function getRazorpayInstance() {
-  const key_id = process.env.RAZORPAY_KEY_ID || "rzp_test_U5V3ADmxw4zMX7";
-  const key_secret = process.env.RAZORPAY_KEY_SECRET || "NHVELcdWvTrEMLxwAqckZ0Bk";
+  const key_id = process.env.RAZORPAY_KEY_ID || "rzp_live_U5uD5mv4s0MJpt";
+  const key_secret = process.env.RAZORPAY_KEY_SECRET || "FhzuMqJRv9Rj0ciEe8IyD8vs";
   if (!razorpayInstance && key_id && key_secret) {
     try {
       razorpayInstance = new Razorpay({ key_id, key_secret });
@@ -1900,7 +1900,7 @@ export async function createPaymentOrder(req, res, next) {
     }
 
     const rzp = getRazorpayInstance();
-    const keyId = process.env.RAZORPAY_KEY_ID || "rzp_test_U5V3ADmxw4zMX7";
+    const keyId = process.env.RAZORPAY_KEY_ID || "rzp_live_U5uD5mv4s0MJpt";
 
     if (!rzp) {
       return res.status(500).json({
