@@ -928,6 +928,57 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
       }, 3500);
     }
 
+    let currentOrderId = null;
+    let pollInterval = null;
+
+    function stopPolling() {
+      if (pollInterval) {
+        clearInterval(pollInterval);
+        pollInterval = null;
+      }
+    }
+
+    async function startOrderAndPolling(amount) {
+      stopPolling();
+      if (!amount || amount < 1) return;
+
+      try {
+        const orderRes = await fetch("/api/payment/create-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            cardId: "${cardId}",
+            amount: amount,
+            shopName: "${shopName.replace(/"/g, '\\"')}"
+          })
+        });
+        const data = await orderRes.json();
+        if (data.success && data.order) {
+          currentOrderId = data.order.id;
+          
+          // Poll every 2.5s for automatic payment confirmation from Razorpay/Bank
+          pollInterval = setInterval(async () => {
+            if (!currentOrderId || modal.classList.contains("active") === false) {
+              stopPolling();
+              return;
+            }
+            try {
+              const checkRes = await fetch("/api/payment/check-order/" + currentOrderId);
+              const checkData = await checkRes.json();
+              if (checkData.success && checkData.paid) {
+                stopPolling();
+                showSuccessScreen(checkData.amount || amount, checkData.paymentId || currentOrderId);
+              }
+            } catch (err) {
+              // ignore transient network poll errors
+            }
+          }, 2500);
+        }
+      } catch (e) {
+        console.error("Order setup error:", e);
+      }
+    }
+
     function updateLiveQr() {
       const amt = parseFloat(amtInput.value) || 0;
       let upiStr = "upi://pay?pa=" + encodeURIComponent(configuredUpiId) +
@@ -936,8 +987,10 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
       if (amt >= 1) {
         upiStr += "&am=" + encodeURIComponent(amt.toFixed(2));
         if (qrAmtText) qrAmtText.textContent = "Scan to Pay ₹" + amt.toFixed(2);
+        startOrderAndPolling(amt);
       } else {
         if (qrAmtText) qrAmtText.textContent = "Scan to Pay Any Amount";
+        stopPolling();
       }
       if (qrImg && configuredUpiId) {
         qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=" + encodeURIComponent(upiStr);
@@ -958,12 +1011,16 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
 
     if (closeBtn) {
       closeBtn.addEventListener("click", () => {
+        stopPolling();
         modal.classList.remove("active");
       });
     }
 
     modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.remove("active");
+      if (e.target === modal) {
+        stopPolling();
+        modal.classList.remove("active");
+      }
     });
 
     window.setPresetAmt = function(val) {
@@ -1076,6 +1133,53 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
   </script>
 </body>
 </html>`;
+}
+
+/**
+ * Check Order Status (Live Polling for QR Payments)
+ * GET /api/payment/check-order/:orderId
+ */
+export async function checkOrderStatus(req, res, next) {
+  try {
+    const { orderId } = req.params;
+    if (!orderId) {
+      return res.status(400).json({ success: false, message: "Order ID required" });
+    }
+
+    const rzp = getRazorpayInstance();
+    if (!rzp) {
+      return res.status(500).json({ success: false, message: "Gateway not configured" });
+    }
+
+    // Fetch order from Razorpay
+    const order = await rzp.orders.fetch(orderId);
+    
+    // Also fetch payments for this order
+    const payments = await rzp.orders.fetchPayments(orderId);
+    const successfulPayment = (payments.items || []).find(
+      (p) => p.status === "captured" || p.status === "authorized"
+    );
+
+    if (successfulPayment || order.status === "paid") {
+      return res.status(200).json({
+        success: true,
+        paid: true,
+        status: "paid",
+        amount: (order.amount_paid || order.amount) / 100,
+        paymentId: successfulPayment ? successfulPayment.id : "PAID",
+        method: successfulPayment ? successfulPayment.method : "upi",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      paid: false,
+      status: order.status,
+    });
+  } catch (error) {
+    console.error("Check order status error:", error);
+    return res.status(500).json({ success: false, message: error.message });
+  }
 }
 
 /**
@@ -1962,7 +2066,7 @@ export async function verifyPayment(req, res, next) {
       });
     }
 
-    const secret = process.env.RAZORPAY_KEY_SECRET || "NHVELcdWvTrEMLxwAqckZ0Bk";
+    const secret = process.env.RAZORPAY_KEY_SECRET || "FhzuMqJRv9Rj0ciEe8IyD8vs";
     const body = razorpay_order_id + "|" + razorpay_payment_id;
     const expectedSignature = crypto
       .createHmac("sha256", secret)

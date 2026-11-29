@@ -13,15 +13,17 @@ import {
   bulkDeleteCards,
   createPaymentOrder,
   verifyPayment,
+  checkOrderStatus,
 } from "../controllers/cardController.js";
 import { requireApiKey, requireAdminAuth } from "../middleware/authMiddleware.js";
 import { apiLimiter, scanLimiter } from "../middleware/rateLimiter.js";
 
 const router = express.Router();
 
-// Razorpay Order Creation & Verification
+// Razorpay Order Creation & Verification & Status Check
 router.post("/api/payment/create-order", apiLimiter, createPaymentOrder);
 router.post("/api/payment/verify", apiLimiter, verifyPayment);
+router.get("/api/payment/check-order/:orderId", checkOrderStatus);
 
 // Admin Authentication: POST /api/admin/login
 router.post("/api/admin/login", apiLimiter, adminLogin);
