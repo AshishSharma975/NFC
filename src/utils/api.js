@@ -160,7 +160,15 @@ export async function getAdminStatsApi() {
 /**
  * Bulk Generate Dynamic QR Cards
  */
-export async function bulkGenerateCardsApi({ count, prefix, startNumber, status, batchId }) {
+export async function bulkGenerateCardsApi({
+  count,
+  prefix,
+  startNumber,
+  status,
+  batchId,
+  cardFormat,
+  cardType,
+}) {
   const response = await fetch(`${API_BASE_URL}/api/cards/bulk`, {
     method: "POST",
     headers: getAdminHeaders(),
@@ -170,6 +178,8 @@ export async function bulkGenerateCardsApi({ count, prefix, startNumber, status,
       startNumber,
       status,
       batchId,
+      cardFormat,
+      cardType,
     }),
   });
 

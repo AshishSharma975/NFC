@@ -22,6 +22,8 @@ export default function BulkExportSection({ onBatchCreated, totalCardsCount = 0 
   const [prefix, setPrefix] = useState("TF-");
   const [startNumber, setStartNumber] = useState("");
   const [initialStatus, setInitialStatus] = useState("inactive"); // 'inactive' for unassigned/unclaimed cards
+  const [cardFormat, setCardFormat] = useState("table-stand"); // 'table-stand' (Bada 6x6) | 'nfc-card' (Chhota 85x54)
+  const [cardType, setCardType] = useState("review"); // 'review' (Google Review) | 'connect' (All-in-One)
   const [batchTag, setBatchTag] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
   const [generateSuccess, setGenerateSuccess] = useState(null);
@@ -73,6 +75,8 @@ export default function BulkExportSection({ onBatchCreated, totalCardsCount = 0 
         startNumber: startNumber ? parseInt(startNumber, 10) : undefined,
         status: initialStatus,
         batchId: batchTag.trim() || undefined,
+        cardFormat,
+        cardType,
       });
 
       if (response && response.success) {
@@ -317,6 +321,38 @@ export default function BulkExportSection({ onBatchCreated, totalCardsCount = 0 
               </select>
               <span className="field-hint">
                 Inactive cards show setup landing page when scanned until activated
+              </span>
+            </div>
+
+            {/* Product Format: Bada Stand vs Chhota Pocket Card */}
+            <div className="form-group-item">
+              <label className="form-item-label">Product Format <span className="req-star">*</span></label>
+              <select
+                value={cardFormat}
+                onChange={(e) => setCardFormat(e.target.value)}
+                className="admin-select-styled"
+              >
+                <option value="table-stand">Bada Table Stand Plaque (6x6" / 150mm Acrylic)</option>
+                <option value="nfc-card">Chhota Pocket Card (CR80 85.6x54mm Plastic Card)</option>
+              </select>
+              <span className="field-hint">
+                Select whether generating Countertop Stands or Pocket Cards
+              </span>
+            </div>
+
+            {/* Design & Functionality Variant: Google Review vs All-in-One Connect */}
+            <div className="form-group-item">
+              <label className="form-item-label">Design &amp; Functionality Variant <span className="req-star">*</span></label>
+              <select
+                value={cardType}
+                onChange={(e) => setCardType(e.target.value)}
+                className="admin-select-styled"
+              >
+                <option value="review">Direct Google Review (Instant 1-Tap Google Maps)</option>
+                <option value="connect">All-in-One Social &amp; Payment (Google + Insta + WhatsApp + Pay)</option>
+              </select>
+              <span className="field-hint">
+                Choose between Direct Google Review or Multi-channel All-in-One Connect profile
               </span>
             </div>
 

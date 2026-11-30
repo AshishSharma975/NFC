@@ -1881,7 +1881,15 @@ export async function getAdminStats(req, res, next) {
  */
 export async function bulkGenerateCards(req, res, next) {
   try {
-    let { count = 100, prefix = "TF-", startNumber, status = "inactive", batchId } = req.body;
+    let {
+      count = 100,
+      prefix = "TF-",
+      startNumber,
+      status = "inactive",
+      batchId,
+      cardFormat = "table-stand",
+      cardType = "review",
+    } = req.body;
 
     count = parseInt(count, 10);
     if (isNaN(count) || count < 1) {
@@ -1923,6 +1931,9 @@ export async function bulkGenerateCards(req, res, next) {
     const maxNumber = currentNumber + count - 1;
     const padLen = Math.max(2, String(maxNumber).length);
 
+    const safeFormat = cardFormat === "table-stand" ? "table-stand" : "nfc-card";
+    const safeType = cardType === "connect" ? "connect" : "review";
+
     const cardsToInsert = [];
     for (let i = 0; i < count; i++) {
       const num = currentNumber + i;
@@ -1935,6 +1946,8 @@ export async function bulkGenerateCards(req, res, next) {
         destinationUrl: "",
         title: "",
         status: status === "active" ? "active" : "inactive",
+        cardFormat: safeFormat,
+        cardType: safeType,
         batchId: generatedBatchId,
         scanCount: 0,
       });
