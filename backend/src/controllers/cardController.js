@@ -264,35 +264,50 @@ function renderConnectProfileHtml({ cardId, title, destinationUrl, socialLinks =
     </a>
   `);
 
-  // 2. Direct Pay to Shop (Minimal Slate/Teal Accent)
+  // 2. Direct Pay to Shop (Direct UPI Redirect — just like Instagram/WhatsApp)
   const upiId = (socialLinks.upiId || "").trim();
   const upiPayee = (socialLinks.upiName || shopName || "Shop Payment").trim();
-  const upiPayLink = upiId 
-    ? `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(upiPayee)}&cu=INR`
-    : "";
+  if (upiId) {
+    const upiParams = `pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(upiPayee)}&cu=INR`;
+    const upiPayLink = `upi://pay?${upiParams}`;
+    const phonePeLink = `phonepe://pay?${upiParams}`;
+    const paytmLink = `paytmmp://pay?${upiParams}`;
 
-  linksHtml.push(`
-    <div class="link-card pay-action-card" id="openPayModalBtn">
-      <div class="card-left-group">
-        <div class="brand-square pay-brand-square">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
-            <line x1="2" y1="10" x2="22" y2="10"></line>
-            <path d="M6 15h2"></path>
-            <path d="M10 15h4"></path>
-          </svg>
-        </div>
-        <div class="card-info">
-          <span class="tag-label text-cyan">DIRECT PAYMENT</span>
-          <strong class="card-main-title">Pay Store &bull; UPI Apps</strong>
-          <span class="card-secondary-desc">Instant 0% fee transfer &bull; Any amount</span>
+    linksHtml.push(`
+      <div class="link-card pay-action-card" style="flex-direction: column; align-items: stretch; gap: 12px; cursor: default;">
+        <a href="${upiPayLink}" style="display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: inherit;">
+          <div class="card-left-group">
+            <div class="brand-square pay-brand-square">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+                <path d="M6 15h2"></path>
+                <path d="M10 15h4"></path>
+              </svg>
+            </div>
+            <div class="card-info">
+              <span class="tag-label text-cyan">DIRECT PAYMENT</span>
+              <strong class="card-main-title">Pay Store &bull; UPI</strong>
+              <span class="card-secondary-desc">Tap to pay directly (${upiId})</span>
+            </div>
+          </div>
+          <div class="chevron-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </a>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.06);">
+          <a href="${phonePeLink}" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 12px; border-radius: 10px; background: #1e2230; border: 1px solid rgba(255, 255, 255, 0.08); color: #e2e8f0; font-size: 13px; font-weight: 600; text-decoration: none;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #8b5cf6; display: inline-block;"></span>
+            <span>PhonePe</span>
+          </a>
+          <a href="${paytmLink}" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 12px; border-radius: 10px; background: #1e2230; border: 1px solid rgba(255, 255, 255, 0.08); color: #e2e8f0; font-size: 13px; font-weight: 600; text-decoration: none;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #00b9f1; display: inline-block;"></span>
+            <span>Paytm</span>
+          </a>
         </div>
       </div>
-      <div class="chevron-icon">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </div>
-    </div>
-  `);
+    `);
+  }
 
   // 3. Instagram
   if (socialLinks.instagram) {
