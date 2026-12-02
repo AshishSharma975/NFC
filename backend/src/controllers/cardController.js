@@ -1538,6 +1538,11 @@ export async function deleteCard(req, res, next) {
  */
 export async function redirectScan(req, res, next) {
   try {
+    // Prevent mobile browsers from caching old stand names/links
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+    res.setHeader("Pragma", "no-cache");
+    res.setHeader("Expires", "0");
+
     const { cardId } = req.params;
     const normalizedId = normalizeCardId(cardId);
 
