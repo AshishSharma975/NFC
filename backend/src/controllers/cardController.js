@@ -1832,6 +1832,8 @@ export async function getAdminStats(req, res, next) {
       totalCount,
       activeCount,
       inactiveCount,
+      activeConnectCount,
+      activeReviewCount,
       aggregateScans,
       recentCards,
       recentScans,
@@ -1840,6 +1842,8 @@ export async function getAdminStats(req, res, next) {
       Card.countDocuments({}),
       Card.countDocuments({ status: "active" }),
       Card.countDocuments({ status: "inactive" }),
+      Card.countDocuments({ status: "active", cardType: "connect" }),
+      Card.countDocuments({ status: "active", cardType: "review" }),
       Card.aggregate([
         {
           $group: {
@@ -1882,6 +1886,8 @@ export async function getAdminStats(req, res, next) {
         total: totalCount,
         active: activeCount,
         inactive: inactiveCount,
+        activeConnect: activeConnectCount,
+        activeReview: activeReviewCount,
         totalScans,
         activationRate:
           totalCount > 0 ? Math.round((activeCount / totalCount) * 100) : 0,

@@ -773,11 +773,14 @@ export default function AdminDashboard() {
                   <div className="kpi-icon-wrap green"><CheckCircle2 size={18} /></div>
                 </div>
                 <div className="kpi-main-num text-green">{stats.active || 0}</div>
-                <div className="kpi-card-foot">
+                <div className="kpi-card-foot" style={{ display: "flex", flexDirection: "column", gap: "4px", alignItems: "flex-start" }}>
                   <span>
                     {stats.total > 0
                       ? `${Math.round((stats.active / stats.total) * 100)}% active rate`
                       : "0% active"}
+                  </span>
+                  <span style={{ fontSize: "11px", fontWeight: 600, color: "#475569" }}>
+                    All-in-One: <strong style={{ color: "#0284c7" }}>{stats.activeConnect ?? 0}</strong> &bull; Google Review: <strong style={{ color: "#d97706" }}>{stats.activeReview ?? 0}</strong>
                   </span>
                 </div>
               </div>
